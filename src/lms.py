@@ -25,10 +25,10 @@ if prompt:
     completion = client.chat.completions.create(
     model="openai/gpt-oss-20b",
     messages=[
-        {"role": "system", "content": "Sen sadece Türkçe konuşabilirsin. Sadece Türkçe cevap verebilirsin.\n" 
-         + "Context of previous messages: " + " ".join([f"{msg['role']}: {msg['content']}" for msg in st.session_state.messages])},
-        {"role": "user", "content": prompt},
-    ],
+                {"role": "system", "content": "Sen sadece Türkçe konuşabilirsin. Sadece Türkçe cevap verebilirsin.\n" 
+                + "Context of previous messages: " + " ".join([f"{msg['role']}: {msg['content']}" for msg in st.session_state.messages])},
+                {"role": "user", "content": prompt},
+            ],
     temperature=0.7,
     )
 

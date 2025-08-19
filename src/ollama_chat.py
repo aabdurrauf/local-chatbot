@@ -17,11 +17,11 @@ prompt = st.chat_input('Soru sor...')
 if prompt:
     st.chat_message('user').markdown(prompt)
     st.session_state.messages.append({'role': 'user', 'content': prompt})
-    # print(st.session_state.messages)
 
     response = ollama.chat(model="deepseek-r1:8b", messages=[
         # {"role": "system", "contenct": "Sen sadece Türkçe konuşabilirsin. Sadece Türkçe cevap verebilirsin."},
-        {"role": "system", "content": "Context of previous messages: " + " ".join([f"{msg['role']}: {msg['content']}" for msg in st.session_state.messages])},
+        {"role": "system", "content": "Sen sadece Türkçe konuşabilirsin. Sadece Türkçe cevap verebilirsin. Context of previous messages: " 
+         + " ".join([f"{msg['role']}: {msg['content']}" for msg in st.session_state.messages])},
         {"role": "user", "content": prompt}
     ])["message"]["content"]
 

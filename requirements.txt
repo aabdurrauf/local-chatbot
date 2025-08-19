@@ -1,0 +1,9 @@
+streamlit
+ollama
+langchain
+langchain-openai
+langchain-core
+langchain-community
+langchain-ollama
+langsmith
+openai
